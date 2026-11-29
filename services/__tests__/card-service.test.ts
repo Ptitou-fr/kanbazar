@@ -422,5 +422,13 @@ describe("contrôle de l'identifiant de carte", () => {
     await expect(createCardService(store).archiveCard(id)).resolves.toEqual({ ok: true });
     expect(store.archiveCard).toHaveBeenCalledWith(id);
   });
+
+  test("accepte un identifiant de 64 caractères, la longueur maximale", async () => {
+    const id = "x".repeat(64);
+    const store = fakeStore([card({ id })]);
+
+    await expect(createCardService(store).archiveCard(id)).resolves.toEqual({ ok: true });
+    expect(store.archiveCard).toHaveBeenCalledWith(id);
+  });
 });
 
