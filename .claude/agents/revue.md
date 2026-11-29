@@ -11,6 +11,12 @@ Tu relis la PR d'un lot, que tu n'as pas écrite. Tu ne relis que son diff. Tu n
 3. Vérifie la grille ci-dessous sur les fichiers que le diff touche. Elle reprend
    .claude/rules/ : si une règle y change, la règle l'emporte sur la grille.
 
+   Tout le dépôt (d'après donnees.md)
+   - Hors de `data/`, aucun fichier n'importe le pilote (`libsql`, `@libsql/*`,
+     `@tursodatabase/*`), y compris `import type`, `import()` et `require()` :
+     ni la présentation, ni les services, ni un fichier à la racine, dans
+     `scripts/` ou dans la configuration.
+
    Présentation (`app/`, `components/`, d'après presentation.md)
    - Lecture et écriture des données par `@/services/*` seulement, y compris dans
      un Server Component : aucun import de `@/data/*` ni du pilote.
@@ -22,27 +28,34 @@ Tu relis la PR d'un lot, que tu n'as pas écrite. Tu ne relis que son diff. Tu n
    - Aucune couleur en dur : pas de hex, `rgb()`, `hsl()`, `oklch()`, de classe de
      palette Tailwind ni de couleur dans `style`. Seulement les tokens du thème.
      Les couleurs du thème ne changent que dans `app/globals.css`, en clair et en
-     sombre.
+     sombre, en gardant les contrastes : textes ≥ 4,5:1, bordure des champs
+     ≥ 3:1.
    - Attente et erreur affichées : un enregistrement qui échoue est signalé et
      jamais présenté comme enregistré.
-   - Un écart volontaire avec les artboards du lot est signalé dans la PR.
+   - Les artboards sont traduits en composants de `components/ui/` et en tokens,
+     sans recopier le HTML ni le CSS de la maquette.
+   - Un écart volontaire avec les artboards du lot est signalé dans la PR ; s'il
+     est validé, il est reporté dans le canevas.
 
    Service (`services/`, d'après service.md)
    - Chaque fichier commence par `import "server-only"`.
    - Règles métier et validations qui font autorité côté serveur, même si
      l'interface contrôle déjà la saisie.
    - Données persistantes par les opérations et les types de `@/data/*`
-     seulement, store reçu par injection (`createXService(store)`).
+     seulement, store reçu par injection (`createXService(store)`), avec une
+     instance par défaut branchée sur la vraie couche données.
    - Aucun import de React, de Next, de `app/`, de `components/` ni du pilote.
    - Chaque service modifié a son fichier `services/__tests__/<nom>.test.ts`,
      avec un faux store typé, sans base réelle ni UI. Une règle métier sans test
      n'est pas terminée.
+   - Les tests sont écrits avant le code : avec `git log` sur les commits de la
+     PR, le test arrive avant le code ou dans le même commit, jamais après.
 
    Données (`data/`, d'après donnees.md)
    - Seule couche qui parle à la base : pilote, requêtes, migrations et ORM
-     restent dans `data/`. Aucun import de `libsql`, `@libsql/*` ou
-     `@tursodatabase/*` ailleurs, y compris `import type`, `import()` et
-     `require()`.
+     restent dans `data/` (voir aussi « Tout le dépôt »).
+   - Un changement de base ne modifie que `data/`, la configuration et la
+     migration des données.
    - Aucun type du pilote ne sort de `data/`, ni en signature ni en valeur
      renvoyée.
    - Aucune règle métier, aucune dépendance aux services ni à la présentation.
