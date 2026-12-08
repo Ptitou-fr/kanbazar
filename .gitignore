@@ -45,7 +45,8 @@ next-env.d.ts
 # base locale (libsql)
 /.data/
 
-# Claude Code : permissions locales, propres à chaque poste
+# Claude Code : instructions et permissions locales, propres à chaque poste
+CLAUDE.local.md
 .claude/settings.local.json
 
 # Playwright MCP : instantanés, journaux et captures de chaque poste
