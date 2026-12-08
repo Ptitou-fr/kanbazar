@@ -60,7 +60,14 @@ Server Components async : tester des composants synchrones.
 - `.env*` est ignoré par git ; les identifiants Turso vont là et dans les
   variables d'environnement Vercel.
 
+## Décisions d'architecture
+
+Les ADR sont dans `docs/decisions/` (skill `decision-context`). Les lire
+avant de proposer un choix d'architecture, de librairie ou de structure.
+
 ## Commits
 
 Messages de commit en français, préfixe de type Conventional Commits
-(`chore: …`, `feat: …`, `fix: …`), comme dans l'historique.
+(`chore: …`, `feat: …`, `fix: …`), comme dans l'historique, au format du
+skill `git-conventional`. Ne jamais commiter ni pousser sans que je le
+demande.
