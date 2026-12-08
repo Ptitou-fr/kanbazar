@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Claude Code : permissions locales, propres à chaque poste
 .claude/settings.local.json
+
+# Playwright MCP : instantanés, journaux et captures de chaque poste
+/.playwright-mcp/
